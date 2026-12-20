@@ -1,0 +1,316 @@
+{
+  "version": 8,
+  "blockIdVersion": 11,
+  "anchorX": 0,
+  "anchorY": 0,
+  "anchorZ": 0,
+  "blocks": [
+    {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "name": "Wood_Blackwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Black"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Black"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "name": "Wood_Blackwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 1,
+      "name": "Cloth_Block_Wool_Black"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 1,
+      "name": "Cloth_Block_Wool_Black"
+    }
+  ],
+  "fluids": [
+    {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "name": "Empty",
+      "level": 0
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "name": "Empty",
+      "level": 0
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "name": "Empty",
+      "level": 0
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "name": "Empty",
+      "level": 0
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 1,
+      "name": "Empty",
+      "level": 0
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 1,
+      "name": "Empty",
+      "level": 0
+    }
+  ],
+  "entities": [
+    {
+      "Components": {
+        "PreventItemMerging": {},
+        "Prop": {},
+        "BlockEntity": {
+          "BlockTypeKey": "Cloth_Roof_Green_Shallow"
+        },
+        "Transform": {
+          "Position": {
+            "X": 1.2554931640625,
+            "Y": 0.703399658203125,
+            "Z": 1.0341033935546875
+          },
+          "Rotation": {
+            "Pitch": -1.113253116607666,
+            "Yaw": -1.5790120363235474,
+            "Roll": -2.5663652922958136E-4
+          }
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "p0lL1lBYN/quR8r1lBCD4g==",
+            "$type": "04"
+          }
+        },
+        "PreventPickup": {},
+        "EntityScale": {
+          "Scale": 0.2499294877052307
+        },
+        "Item": {
+          "Item": {
+            "Id": "Cloth_Roof_Green_Shallow",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {}
+      }
+    },
+    {
+      "Components": {
+        "PreventItemMerging": {},
+        "Prop": {},
+        "BlockEntity": {
+          "BlockTypeKey": "Cloth_Roof_Yellow_Vertical"
+        },
+        "Transform": {
+          "Position": {
+            "X": 1.0,
+            "Y": 1.3712081909179688,
+            "Z": 0.9393768310546875
+          },
+          "Rotation": {
+            "Pitch": 0.0,
+            "Yaw": -1.5746263265609741,
+            "Roll": 0.0
+          }
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "hn68ay8TOe+3zAZmkO2laA==",
+            "$type": "04"
+          }
+        },
+        "PreventPickup": {},
+        "EntityScale": {
+          "Scale": 2.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Cloth_Roof_Yellow_Vertical",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {}
+      }
+    },
+    {
+      "Components": {
+        "PreventItemMerging": {},
+        "Prop": {},
+        "BlockEntity": {
+          "BlockTypeKey": "Cloth_Roof_Blue_Vertical"
+        },
+        "Transform": {
+          "Position": {
+            "X": 1.2626953125,
+            "Y": 1.5114059448242188,
+            "Z": 1.0258026123046875
+          },
+          "Rotation": {
+            "Pitch": 0.0,
+            "Yaw": -1.5766987800598145,
+            "Roll": 0.0
+          }
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "3Td3zDikPnSDUpshXSnvYA==",
+            "$type": "04"
+          }
+        },
+        "PreventPickup": {},
+        "EntityScale": {
+          "Scale": 0.5999996662139893
+        },
+        "Item": {
+          "Item": {
+            "Id": "Cloth_Roof_Blue_Vertical",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {}
+      }
+    },
+    {
+      "Components": {
+        "PreventItemMerging": {},
+        "Prop": {},
+        "BlockEntity": {
+          "BlockTypeKey": "Cloth_Roof_Yellow_Vertical"
+        },
+        "Transform": {
+          "Position": {
+            "X": 1.36474609375,
+            "Y": 1.3063507080078125,
+            "Z": 1.16241455078125
+          },
+          "Rotation": {
+            "Pitch": -0.009520674124360085,
+            "Yaw": -1.5801960229873657,
+            "Roll": -0.7918620705604553
+          }
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "Vs1epSjHPh6LPT6ErUsgMw==",
+            "$type": "04"
+          }
+        },
+        "PreventPickup": {},
+        "EntityScale": {
+          "Scale": 1.1999998092651367
+        },
+        "Item": {
+          "Item": {
+            "Id": "Cloth_Roof_Yellow_Vertical",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {}
+      }
+    },
+    {
+      "Components": {
+        "PreventItemMerging": {},
+        "Prop": {},
+        "BlockEntity": {
+          "BlockTypeKey": "Cloth_Roof_Green"
+        },
+        "Transform": {
+          "Position": {
+            "X": 0.93719482421875,
+            "Y": 1.1567764282226562,
+            "Z": 1.1108245849609375
+          },
+          "Rotation": {
+            "Pitch": 0.016008375212550163,
+            "Yaw": -2.3746516704559326,
+            "Roll": 1.5674443244934082
+          }
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "0eWmXO0ZMtSUke/JZX9PCg==",
+            "$type": "04"
+          }
+        },
+        "PreventPickup": {},
+        "EntityScale": {
+          "Scale": 2.499999523162842
+        },
+        "Item": {
+          "Item": {
+            "Id": "Cloth_Roof_Green",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {}
+      }
+    }
+  ]
+}

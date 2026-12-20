@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "hytale-plugin-basics": {
+      "source": "mnkyarts/hytale-skills",
+      "sourceType": "github",
+      "skillPath": "skills/hytale-plugin-basics/SKILL.md",
+      "computedHash": "57960428f8306ce36ccdcfc0c1cccf1aeeded4e27164c107f8321e8d766baa7b"
+    }
+  }
+}

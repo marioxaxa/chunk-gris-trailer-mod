@@ -1,0 +1,46 @@
+{
+  "RequiredPlugins": {},
+  "ChunkStorage": {
+    "Type": "Hytale"
+  },
+  "GameMode": "Adventure",
+  "IsPvpEnabled": false,
+  "IsSpawningNPC": false,
+  "GameTime": "0001-01-12T12:00:00Z",
+  "GameplayConfig": "GaiasTrails",
+  "IsCompassUpdating": true,
+  "IsTicking": true,
+  "IsFallDamageEnabled": false,
+  "IsUnloadingChunks": false,
+  "IsSavingChunks": false,
+  "IsGameTimePaused": true,
+  "IsObjectiveMarkersEnabled": true,
+  "IsAllNPCFrozen": false,
+  "IsSavingPlayers": false,
+  "DeleteOnRemove": true,
+  "WorldGen": {
+    "Type": "HytaleGenerator",
+    "WorldStructure": "Default_Void"
+  },
+  "SpawnProvider": {
+    "Id": "Global",
+    "SpawnPoint": {
+      "X": 61,
+      "Y": 91,
+      "Z": 9,
+      "Pitch": -2.0939841270446777,
+      "Yaw": 3.846412420272827,
+      "Roll": 0.0
+    }
+  },
+  "IsSpawnMarkersEnabled": false,
+  "DeleteOnRemove": true,
+  "Instance": {
+    "RemovalConditions": [
+      {
+        "Type": "WorldEmpty"
+      }
+    ]
+  },
+  "Version": 2
+}

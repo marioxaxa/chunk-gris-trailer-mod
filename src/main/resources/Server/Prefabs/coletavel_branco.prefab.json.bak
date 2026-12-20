@@ -1,0 +1,299 @@
+{
+  "version": 8,
+  "blockIdVersion": 11,
+  "anchorX": 0,
+  "anchorY": 0,
+  "anchorZ": 0,
+  "blocks": [],
+  "entities": [
+    {
+      "Components": {
+        "PreventItemMerging": {},
+        "Prop": {},
+        "BlockEntity": {
+          "BlockTypeKey": "Rock_Crystal_White_Block"
+        },
+        "Transform": {
+          "Position": {
+            "X": 0.47479248046875,
+            "Y": 2.0,
+            "Z": 0.5434188842773438
+          },
+          "Rotation": {
+            "Pitch": -0.4261641204357147,
+            "Yaw": -2.5379838943481445,
+            "Roll": -0.27764344215393066
+          }
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "mF6aeZN/Sxuvy6PqytgsJQ==",
+            "$type": "04"
+          }
+        },
+        "PreventPickup": {},
+        "EntityScale": {
+          "Scale": 1.2000000476837158
+        },
+        "Item": {
+          "Item": {
+            "Id": "Rock_Crystal_White_Block",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {}
+      }
+    },
+    {
+      "Components": {
+        "Transform": {
+          "Position": {
+            "X": -1.0,
+            "Y": 2.5,
+            "Z": 1.0
+          },
+          "Rotation": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "TriggerVolumeGroup": {
+          "GroupLinkId": "717a9705-c1bc-48ab-aee2-d4bb120e6c97",
+          "TargetTypes": [
+            "Player",
+            "Npc",
+            "ItemDrop",
+            "Projectile"
+          ],
+          "Enabled": true,
+          "Color": 16777215
+        }
+      }
+    },
+    {
+      "Components": {
+        "Transform": {
+          "Position": {
+            "X": -0.5,
+            "Y": 2.5,
+            "Z": 0.5
+          },
+          "Rotation": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "TriggerVolume": {
+          "Shape": {
+            "Type": "Sphere",
+            "Center": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "Radius": 1.0
+          },
+          "Effects": [
+            {
+              "Type": "Teleport",
+              "Event": "TICK",
+              "Interval": 0.0,
+              "Delay": 0.0,
+              "Position": {
+                "X": 0.0,
+                "Y": -200.0,
+                "Z": 0.0
+              },
+              "World": "",
+              "ResetVelocity": false,
+              "RelativeToEntity": false,
+              "RelativeToVolume": false,
+              "UseRotation": false,
+              "Rotation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              }
+            }
+          ],
+          "Conditions": [
+            {
+              "Type": "TagCondition",
+              "Event": "TICK",
+              "Source": "Self",
+              "TagKey": "pego",
+              "TagValue": "",
+              "MatchKey": "",
+              "MatchValue": "",
+              "Radius": 50.0,
+              "Center": "Volume"
+            }
+          ],
+          "RejectionEffects": [
+            {
+              "Type": "PlayVfx",
+              "Event": "TICK",
+              "Interval": 4.900000095367432,
+              "Delay": 0.0,
+              "ParticleSystem": "Dance_Light_NoControl",
+              "Offset": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "AtEntity": true,
+              "Scale": 0.5,
+              "Rotation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Duration": 5.0
+            }
+          ],
+          "Enabled": true,
+          "TargetTypes": [
+            "ItemDrop"
+          ],
+          "ProjectileSource": "Projectile",
+          "Tags": {
+            "tp_crystal": "Empty"
+          },
+          "KeepLoaded": false,
+          "GroupLinkId": "717a9705-c1bc-48ab-aee2-d4bb120e6c97",
+          "PrefabIndex": 0
+        }
+      }
+    },
+    {
+      "Components": {
+        "Transform": {
+          "Position": {
+            "X": -0.5,
+            "Y": 2.5,
+            "Z": 0.5
+          },
+          "Rotation": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "TriggerVolume": {
+          "Shape": {
+            "Type": "Sphere",
+            "Center": {
+              "X": 0.0,
+              "Y": 0.0,
+              "Z": 0.0
+            },
+            "Radius": 2.0
+          },
+          "Effects": [
+            {
+              "Type": "ModifyTags",
+              "Event": "ENTER",
+              "Interval": 0.0,
+              "Delay": 0.0,
+              "Operation": "Set",
+              "TagKey": "ligado",
+              "TagValue": "Empty",
+              "MatchKey": "algo",
+              "MatchValue": "",
+              "Radius": 0.0,
+              "Center": "Volume"
+            },
+            {
+              "Type": "ModifyTags",
+              "Event": "ENTER",
+              "Interval": 0.0,
+              "Delay": 0.0,
+              "Operation": "Set",
+              "TagKey": "pego",
+              "TagValue": "Empty",
+              "MatchKey": "tp_crystal",
+              "MatchValue": "",
+              "Radius": 1.0,
+              "Center": "Volume"
+            },
+            {
+              "Type": "PlaySound",
+              "Event": "ENTER",
+              "Interval": 0.0,
+              "Delay": 0.0,
+              "SoundEvent": "SFX_Skeleton_Mage_Spellbook_Impact",
+              "Volume": 1.0,
+              "Pitch": 1.0
+            },
+            {
+              "Type": "DisableVolume",
+              "Event": "ENTER",
+              "Interval": 0.0,
+              "Delay": 0.10000000149011612,
+              "MatchKey": "tp_crystal",
+              "MatchValue": "",
+              "Radius": 1.0,
+              "Center": "Volume"
+            },
+            {
+              "Type": "DisableVolume",
+              "Event": "ENTER",
+              "Interval": 0.0,
+              "Delay": 0.10000000149011612,
+              "MatchKey": "particula",
+              "MatchValue": "",
+              "Radius": 1.0,
+              "Center": "Volume"
+            },
+            {
+              "Type": "DisableVolume",
+              "Event": "ENTER",
+              "Interval": 0.0,
+              "Delay": 0.10000000149011612,
+              "MatchKey": "",
+              "MatchValue": "",
+              "Radius": 1.0,
+              "Center": "Volume"
+            },
+            {
+              "Type": "DeleteVolume",
+              "Event": "ENTER",
+              "Interval": 0.0,
+              "Delay": 0.10000000149011612,
+              "MatchKey": "tp_crystal",
+              "MatchValue": "",
+              "Radius": 1.0,
+              "Center": "Volume"
+            },
+            {
+              "Type": "DeleteVolume",
+              "Event": "ENTER",
+              "Interval": 0.0,
+              "Delay": 0.20000000298023224,
+              "MatchKey": "",
+              "MatchValue": "",
+              "Radius": 50.0,
+              "Center": "Volume"
+            }
+          ],
+          "Enabled": true,
+          "TargetTypes": [
+            "Player"
+          ],
+          "KeepLoaded": false,
+          "GroupLinkId": "717a9705-c1bc-48ab-aee2-d4bb120e6c97",
+          "PrefabIndex": 1
+        }
+      }
+    }
+  ]
+}

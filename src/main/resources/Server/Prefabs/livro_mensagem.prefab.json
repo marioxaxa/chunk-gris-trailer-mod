@@ -1,0 +1,211 @@
+{
+  "version": 8,
+  "blockIdVersion": 11,
+  "anchorX": 0,
+  "anchorY": 0,
+  "anchorZ": 0,
+  "blocks": [
+    {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick"
+    }
+  ],
+  "fluids": [
+    {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "name": "Empty",
+      "level": 0
+    }
+  ],
+  "entities": [
+    {
+      "Components": {
+        "PreventItemMerging": {},
+        "Prop": {},
+        "BlockEntity": {
+          "BlockTypeKey": "Recipe_Book_Magic_Air"
+        },
+        "Transform": {
+          "Position": {
+            "X": 0.4710693359375,
+            "Y": 1.0,
+            "Z": 0.7854461669921875
+          },
+          "Rotation": {
+            "Pitch": -0.8059340715408325,
+            "Yaw": -1.538879632949829,
+            "Roll": -1.6150181293487549
+          }
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "9elh83+BPkeCvK//2wVahg==",
+            "$type": "04"
+          }
+        },
+        "PreventPickup": {},
+        "EntityScale": {
+          "Scale": 2.799999952316284
+        },
+        "Item": {
+          "Item": {
+            "Id": "Recipe_Book_Magic_Air",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {}
+      }
+    },
+    {
+      "Components": {
+        "Transform": {
+          "Position": {
+            "X": 0.5,
+            "Y": 1.5,
+            "Z": 0.25
+          },
+          "Rotation": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "TriggerVolumeGroup": {
+          "GroupLinkId": "4b787417-e233-49de-8a2c-36016a7c4b7f",
+          "TargetTypes": [
+            "Player"
+          ],
+          "Enabled": true,
+          "Color": 13656208
+        }
+      }
+    },
+    {
+      "Components": {
+        "Transform": {
+          "Position": {
+            "X": 0.5,
+            "Y": 1.5,
+            "Z": 0.5
+          },
+          "Rotation": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "TriggerVolume": {
+          "Shape": {
+            "Type": "Box",
+            "Min": {
+              "X": -1.5,
+              "Y": -1.5,
+              "Z": -1.5
+            },
+            "Max": {
+              "X": 1.5,
+              "Y": 1.5,
+              "Z": 1.5
+            }
+          },
+          "Effects": [
+            {
+              "Type": "SendMessage",
+              "Event": "ENTER",
+              "Interval": 0.0,
+              "Delay": 0.0,
+              "Message": "Mensagem!!"
+            },
+            {
+              "Type": "PlaySound",
+              "Event": "ENTER",
+              "Interval": 0.0,
+              "Delay": 0.0,
+              "SoundEvent": "SFX_Drag_Weapons_Books",
+              "Volume": 1.0,
+              "Pitch": 1.0
+            }
+          ],
+          "Enabled": true,
+          "TargetTypes": [
+            "Player"
+          ],
+          "KeepLoaded": false,
+          "GroupLinkId": "4b787417-e233-49de-8a2c-36016a7c4b7f",
+          "PrefabIndex": 0
+        }
+      }
+    },
+    {
+      "Components": {
+        "Transform": {
+          "Position": {
+            "X": 0.5,
+            "Y": 1.5,
+            "Z": 0.5
+          },
+          "Rotation": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "TriggerVolume": {
+          "Shape": {
+            "Type": "Box",
+            "Min": {
+              "X": -1.5,
+              "Y": -1.5,
+              "Z": -1.5
+            },
+            "Max": {
+              "X": 1.5,
+              "Y": 1.5,
+              "Z": 1.5
+            }
+          },
+          "Effects": [
+            {
+              "Type": "PlayVfx",
+              "Event": "TICK",
+              "Interval": 1.0,
+              "Delay": 0.0,
+              "ParticleSystem": "Azure_Spiral",
+              "Offset": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "AtEntity": true,
+              "Scale": 0.699999988079071,
+              "Rotation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Duration": 2.0
+            }
+          ],
+          "Enabled": true,
+          "TargetTypes": [
+            "ItemDrop"
+          ],
+          "KeepLoaded": false,
+          "GroupLinkId": "4b787417-e233-49de-8a2c-36016a7c4b7f",
+          "PrefabIndex": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+plugins {
+    id 'java'
+    id 'org.jetbrains.gradle.plugin.idea-ext' version '1.3'
+    id 'com.gradleup.shadow' version '9.2.2'
+}
+
+
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import org.gradle.internal.os.OperatingSystem
+
+ext {
+    hytaleUpdateChannel = project.findProperty('hytale_update_channel') ?: project.findProperty('patchline') ?: 'release'
+    if (!['release', 'pre-release'].contains(hytaleUpdateChannel)) {
+        throw new GradleException("Invalid hytale_update_channel '${hytaleUpdateChannel}'. Use 'release' or 'pre-release'.")
+    }
+
+    if (project.hasProperty('hytale_home')) {
+        hytaleHome = project.findProperty('hytale_home')
+    }
+    else {
+        def os = OperatingSystem.current()
+        if (os.isWindows()) {
+            hytaleHome = "${System.getProperty("user.home")}/AppData/Roaming/Hytale"
+        }
+        else if (os.isMacOsX()) {
+            hytaleHome = "${System.getProperty("user.home")}/Library/Application Support/Hytale"
+        }
+        else if (os.isLinux()) {
+            hytaleHome = "${System.getProperty("user.home")}/.var/app/com.hypixel.HytaleLauncher/data/Hytale"
+            if (!file(hytaleHome).exists()) {
+                hytaleHome = "${System.getProperty("user.home")}/.local/share/Hytale"
+            }
+        }
+    }
+}
+
+if (use_local_install.toBoolean()) {
+    // Hytale home is required
+    if (!project.hasProperty('hytaleHome')) {
+        throw new GradleException('Your Hytale install could not be detected automatically. If you are on an unsupported platform or using a custom install location, please define the install location using the hytale_home property.');
+    } else if (!file(project.findProperty('hytaleHome')).exists()) {
+        throw new GradleException("Failed to find Hytale at the expected location. Please make sure you have installed the game. The expected location can be changed using the hytale_home property. Currently looking in ${project.findProperty('hytaleHome')}")
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version)
+    withSourcesJar()
+    withJavadocJar()
+}
+
+// Quiet warnings about missing Javadocs.
+javadoc {
+    options.addStringOption('Xdoclint:-missing', '-quiet')
+}
+
+repositories {
+    mavenCentral()
+    maven { url = "https://www.cursemaven.com" }
+    if (hytaleUpdateChannel == "pre-release") {
+        maven {
+            name = "hytale"
+            url = uri("https://maven.hytale.com/pre-release")
+        }
+    } else {
+        maven {
+            name = "hytale"
+            url = uri("https://maven.hytale.com/release")
+        }
+    }
+}
+
+// Adds the Hytale server as a build dependency, allowing you to reference and
+// compile against their code. This requires you to have Hytale installed using
+// the official launcher for now.
+dependencies {
+    if (use_local_install.toBoolean()) {
+        implementation(files("$hytaleHome/install/$hytaleUpdateChannel/package/game/latest/Server/HytaleServer.jar"))
+    } else {
+        implementation("com.hypixel.hytale:Server:+");
+    }
+}
+
+// Create the working directory to run the server if it does not already exist.
+def serverRunDir = file("$projectDir/run")
+if (!serverRunDir.exists()) {
+    serverRunDir.mkdirs()
+}
+
+def hytaleModsDir = file("$hytaleHome/data/$hytaleUpdateChannel/Mods")
+
+// Updates the manifest.json file with the latest properties defined in the
+// build.properties file. Currently we update the version and if packs are
+// included with the plugin.
+tasks.register('updatePluginManifest') {
+    def manifestFile = file('src/main/resources/manifest.json')
+    doLast {
+        if (!manifestFile.exists()) {
+            throw new GradleException("Could not find manifest.json at ${manifestFile.path}!")
+        }
+        def manifestJson = new JsonSlurper().parseText(manifestFile.text)
+        manifestJson.Version = version
+        manifestJson.IncludesAssetPack = includes_pack.toBoolean()
+        manifestJson.ServerVersion = project.findProperty('hytale_server_version_range') ?: manifestJson.ServerVersion
+        manifestFile.text = JsonOutput.prettyPrint(JsonOutput.toJson(manifestJson))
+    }
+}
+
+// Makes sure the plugin manifest is up to date.
+tasks.named('processResources') {
+    dependsOn 'updatePluginManifest'
+}
+
+def createServerRunArguments(String srcDir) {
+    def programParameters = '--allow-op --disable-sentry --assets="' + "${hytaleHome}/install/$hytaleUpdateChannel/package/game/latest/Assets.zip" + '"'
+    def modPaths = []
+    if (includes_pack.toBoolean()) {
+        modPaths << srcDir
+    }
+    if (load_user_mods.toBoolean()) {
+        modPaths << "${hytaleHome}/UserData/Mods"
+    }
+    if (!modPaths.isEmpty()) {
+        programParameters += ' --mods="' + modPaths.join(',') + '"'
+    }
+    return programParameters
+}
+
+// Creates a run configuration in IDEA that will run the Hytale server with
+// your plugin and the default assets.
+idea.project.settings.runConfigurations {
+    'HytaleServer'(org.jetbrains.gradle.ext.Application) {
+        mainClass = 'com.hypixel.hytale.Main'
+        moduleName = project.idea.module.name + '.main'
+        programParameters = createServerRunArguments(sourceSets.main.java.srcDirs.first().parentFile.absolutePath)
+        workingDirectory = serverRunDir.absolutePath
+    }
+}
+
+// Creates a launch.json file for VSCode with the same configuration
+// Only works when running local install
+tasks.register('generateVSCodeLaunch') {
+    def vscodeDir = file("$projectDir/.vscode")
+    def launchFile = file("$vscodeDir/launch.json")
+    doLast {
+        if (!vscodeDir.exists()) {
+            vscodeDir.mkdirs()
+        }
+        def programParams = createServerRunArguments("\${workspaceFolder}")
+        def launchConfig = [
+                version: "0.2.0",
+                configurations: [
+                        [
+                                type: "java",
+                                name: "HytaleServer",
+                                request: "launch",
+                                mainClass: "com.hypixel.hytale.Main",
+                                args: programParams,
+                                cwd: "\${workspaceFolder}/run"
+                        ]
+                ]
+        ]
+        launchFile.text = JsonOutput.prettyPrint(JsonOutput.toJson(launchConfig))
+    }
+}
+
+tasks.named('jar', Jar) {
+    destinationDirectory.set(hytaleModsDir)
+}
+
+tasks.named('shadowJar') {
+    archiveClassifier.set('')
+    destinationDirectory.set(hytaleModsDir)
+    mergeServiceFiles()
+    doFirst {
+        hytaleModsDir.mkdirs()
+    }
+}
+
+// Ensure the shaded jar is produced during a normal build.
+tasks.named('build') {
+    dependsOn 'shadowJar'
+}
+
+if (use_local_install.toBoolean() && project.hasProperty('hytaleHome')) {
+    def serverJar = file("$hytaleHome/install/$hytaleUpdateChannel/package/game/latest/Server/HytaleServer.jar")
+    def assetsZip = file("$hytaleHome/install/$hytaleUpdateChannel/package/game/latest/Assets.zip")
+    def shadowJarTask = tasks.named('shadowJar')
+
+    tasks.register('runServerJar', JavaExec) {
+        dependsOn shadowJarTask
+        mainClass = 'com.hypixel.hytale.Main'
+        classpath = files(serverJar)
+        workingDir = serverRunDir.absolutePath
+        standardInput = System.in
+        standardOutput = System.out
+        errorOutput = System.err
+        doFirst {
+            def modPaths = [hytaleModsDir.absolutePath]
+            if (load_user_mods.toBoolean()) {
+                modPaths << "${hytaleHome}/UserData/Mods"
+            }
+            setArgs([
+                    '--allow-op',
+                    '--disable-sentry',
+                    "--assets=${assetsZip}",
+                    "--mods=${modPaths.join(',')}"
+            ])
+        }
+    }
+
+    tasks.register('runServer') {
+        dependsOn 'runServerJar'
+    }
+}

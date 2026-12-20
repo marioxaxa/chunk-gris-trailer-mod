@@ -1,0 +1,24 @@
+{
+    "Group": "PotiGuard",
+    "Name": "Cacarecos",
+    "Version": "1.0.0",
+    "Description": "A bunch of strange items.",
+    "Authors": [
+        {
+            "Name": "marioxaxa",
+            "Url": "https://github.com/marioxaxa"
+        }
+    ],
+    "ServerVersion": ">=0.6.0-pre.7 <0.7.0",
+    "Dependencies": {
+        "Hytale:Instances": "*",
+        "Hytale:NPC": "*",
+        "Hytale:EntityModule": "*",
+        "Hytale:BlockModule": "*",
+        "Hytale:CosmeticsModule": "*",
+        "Hytale:CommonAssetModule": "*"
+    },
+    "DisabledByDefault": false,
+    "IncludesAssetPack": true,
+    "Main": "io.github.hytalejams.cacarecos.Cacarecos"
+}
